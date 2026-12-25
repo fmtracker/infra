@@ -33,14 +33,15 @@ build = "dockerfile"
 port = 8080
 memory_mb = 256
 
-# Has no login, so it gets no domain.
+# Has no login. podkit gives every app a public address, so port names one where nothing listens.
+# The worker reaches mbcache on 5883 through the network.
 [projects.tracker.environments.production.apps.mbcache]
 server = "local"
 slug = "mbcache"
 repo = "https://github.com/fmtracker/mbcache.git"
 ref = "main"
 build = "dockerfile"
-port = 5883
+port = 1
 memory_mb = 256
 
 [projects.tracker.environments.production.apps.mbcache.env]
