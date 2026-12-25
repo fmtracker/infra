@@ -1,0 +1,105 @@
+version = 1
+
+[projects.tracker]
+name = "tracker"
+
+[projects.tracker.environments.production]
+name = "production"
+
+[projects.tracker.environments.production.databases.femme]
+server = "local"
+engine = "postgres"
+version = "17"
+memory_mb = 1024
+
+[projects.tracker.environments.production.databases.ahorn]
+server = "local"
+engine = "postgres"
+version = "17"
+memory_mb = 512
+
+[projects.tracker.environments.production.apps.liebe]
+server = "local"
+slug = "liebe"
+repo = "https://github.com/fmtracker/liebe.git"
+ref = "main"
+build = "dockerfile"
+port = 8080
+memory_mb = 256
+
+[projects.tracker.environments.production.apps.femme]
+server = "local"
+slug = "femme"
+repo = "https://github.com/fmtracker/femme.git"
+ref = "main"
+build = "dockerfile"
+port = 5882
+memory_mb = 512
+predeploy_command = "/femme migrate"
+domains = ["api.femme.elisiei.cc"]
+
+[projects.tracker.environments.production.apps.femme.env]
+FEMME_DATABASE_URL = "${{db.femme.url}}"
+FEMME_LIEBE_URL = "http://liebe:8080"
+FEMME_PUBLIC_URL = "https://api.femme.elisiei.cc"
+FEMME_TRUST_PROXY = "1"
+# ahorn serves the sign-in pages.
+FEMME_WEB_URL = "https://login.femme.elisiei.cc"
+# Requests a minute.
+FEMME_ANON_RATE = "1200"
+FEMME_KEY_RATE = "1200"
+
+[projects.tracker.environments.production.apps.femme-worker]
+server = "local"
+slug = "femme-worker"
+repo = "https://github.com/fmtracker/femme.git"
+ref = "main"
+build = "dockerfile"
+port = 5882
+memory_mb = 512
+# One push deploys femme and the worker together, and the worker refuses to start before the migration.
+predeploy_command = "/femme migrate"
+
+[projects.tracker.environments.production.apps.femme-worker.env]
+FEMME_COMMAND = "worker"
+FEMME_DATABASE_URL = "${{db.femme.url}}"
+
+[projects.tracker.environments.production.apps.ahorn]
+server = "local"
+slug = "ahorn"
+repo = "https://github.com/fmtracker/ahorn.git"
+ref = "main"
+build = "dockerfile"
+port = 5883
+memory_mb = 256
+domains = ["login.femme.elisiei.cc"]
+
+[projects.tracker.environments.production.apps.ahorn.env]
+DISCORD_TOKEN = "${secret:production/ahorn/DISCORD_TOKEN}"
+FEMME_API_URL = "http://femme:5882"
+AHORN_DATABASE_URL = "${{db.ahorn.url}}"
+AHORN_WEB_LISTEN = ":5883"
+AHORN_WEB_TRUST_PROXY = "1"
+# Public. register-ahorn.sh makes it and fills it in.
+FEMME_CLIENT_ID = "${secret:production/ahorn/FEMME_CLIENT_ID}"
+
+[[projects.tracker.networks]]
+name = "fmtracker"
+server = "local"
+
+[[projects.tracker.networks.members]]
+environment = "production"
+kind = "application"
+name = "liebe"
+aliases = ["liebe"]
+
+[[projects.tracker.networks.members]]
+environment = "production"
+kind = "application"
+name = "femme"
+aliases = ["femme"]
+
+[[projects.tracker.networks.members]]
+environment = "production"
+kind = "application"
+name = "ahorn"

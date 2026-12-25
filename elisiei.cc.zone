@@ -1,0 +1,4 @@
+$ORIGIN elisiei.cc.
+$TTL 300
+api.femme	IN	A	62.169.19.120 ; cf_tags=cf-proxied:false
+login.femme	IN	A	62.169.19.120 ; cf_tags=cf-proxied:false
