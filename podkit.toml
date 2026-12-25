@@ -18,6 +18,12 @@ engine = "postgres"
 version = "17"
 memory_mb = 512
 
+[projects.tracker.environments.production.databases.mbcache]
+server = "local"
+engine = "postgres"
+version = "17"
+memory_mb = 512
+
 [projects.tracker.environments.production.apps.liebe]
 server = "local"
 slug = "liebe"
@@ -26,6 +32,21 @@ ref = "main"
 build = "dockerfile"
 port = 8080
 memory_mb = 256
+
+# Has no login, so it gets no domain.
+[projects.tracker.environments.production.apps.mbcache]
+server = "local"
+slug = "mbcache"
+repo = "https://github.com/fmtracker/mbcache.git"
+ref = "main"
+build = "dockerfile"
+port = 5883
+memory_mb = 256
+
+[projects.tracker.environments.production.apps.mbcache.env]
+MBCACHE_DATABASE_URL = "${{db.mbcache.url}}"
+# MusicBrainz asks for a way to reach whoever calls it.
+MBCACHE_CONTACT = "https://github.com/fmtracker/mbcache"
 
 [projects.tracker.environments.production.apps.femme]
 server = "local"
@@ -63,6 +84,10 @@ predeploy_command = "/femme migrate"
 [projects.tracker.environments.production.apps.femme-worker.env]
 FEMME_COMMAND = "worker"
 FEMME_DATABASE_URL = "${{db.femme.url}}"
+# Not FEMME_MB_MIRROR_URL: with a mirror, the worker calls MusicBrainz itself after every 503.
+FEMME_MB_PUBLIC_URL = "http://mbcache:5883"
+# mbcache keeps the pace.
+FEMME_MB_MIN_INTERVAL_MS = "0"
 
 [projects.tracker.environments.production.apps.ahorn]
 server = "local"
@@ -98,6 +123,17 @@ environment = "production"
 kind = "application"
 name = "femme"
 aliases = ["femme"]
+
+[[projects.tracker.networks.members]]
+environment = "production"
+kind = "application"
+name = "femme-worker"
+
+[[projects.tracker.networks.members]]
+environment = "production"
+kind = "application"
+name = "mbcache"
+aliases = ["mbcache"]
 
 [[projects.tracker.networks.members]]
 environment = "production"
