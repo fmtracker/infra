@@ -24,13 +24,14 @@ engine = "postgres"
 version = "17"
 memory_mb = 512
 
+# Only femme needs it, on 8080 through the network. port closes the public address, as for mbcache.
 [projects.tracker.environments.production.apps.liebe]
 server = "local"
 slug = "liebe"
 repo = "https://github.com/fmtracker/liebe.git"
 ref = "main"
 build = "dockerfile"
-port = 8080
+port = 1
 memory_mb = 256
 
 # Has no login. podkit gives every app a public address, so port names one where nothing listens.
