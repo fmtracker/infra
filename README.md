@@ -10,3 +10,7 @@ What runs fmtracker in production, as code for [podkit](https://github.com/podoe
 
 Secrets are not in this repository. `podkit.toml` names them as `${secret:...}` and podkit holds the values.
 Changing a file here deploys nothing: `podkit.toml` has to be applied to the server.
+
+## License
+
+[MIT](LICENSE)
