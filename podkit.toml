@@ -71,6 +71,13 @@ FEMME_WEB_URL = "https://fm.elisiei.cc"
 # Requests a minute.
 FEMME_ANON_RATE = "1200"
 FEMME_KEY_RATE = "1200"
+# Avatars, banners and covers that users send. podkit cannot describe a bucket in this file, so
+# `images` has to exist before this is applied: see README.md. The worker needs the same values.
+FEMME_S3_ENDPOINT = "${{bucket.images.S3_ENDPOINT}}"
+FEMME_S3_BUCKET = "${{bucket.images.S3_BUCKET}}"
+FEMME_S3_REGION = "${{bucket.images.S3_REGION}}"
+FEMME_S3_ACCESS_KEY_ID = "${{bucket.images.S3_ACCESS_KEY_ID}}"
+FEMME_S3_SECRET_ACCESS_KEY = "${{bucket.images.S3_SECRET_ACCESS_KEY}}"
 
 [projects.tracker.environments.production.apps.femme-worker]
 server = "local"
@@ -90,6 +97,11 @@ FEMME_DATABASE_URL = "${{db.femme.url}}"
 FEMME_MB_PUBLIC_URL = "http://mbcache:5883"
 # mbcache keeps the pace.
 FEMME_MB_MIN_INTERVAL_MS = "0"
+FEMME_S3_ENDPOINT = "${{bucket.images.S3_ENDPOINT}}"
+FEMME_S3_BUCKET = "${{bucket.images.S3_BUCKET}}"
+FEMME_S3_REGION = "${{bucket.images.S3_REGION}}"
+FEMME_S3_ACCESS_KEY_ID = "${{bucket.images.S3_ACCESS_KEY_ID}}"
+FEMME_S3_SECRET_ACCESS_KEY = "${{bucket.images.S3_SECRET_ACCESS_KEY}}"
 
 [projects.tracker.environments.production.apps.ahorn]
 server = "local"
