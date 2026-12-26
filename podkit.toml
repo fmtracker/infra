@@ -66,8 +66,8 @@ FEMME_DATABASE_URL = "${{db.femme.url}}"
 FEMME_LIEBE_URL = "http://liebe:8080"
 FEMME_PUBLIC_URL = "https://api.femme.elisiei.cc"
 FEMME_TRUST_PROXY = "1"
-# ahorn serves the sign-in pages.
-FEMME_WEB_URL = "https://login.femme.elisiei.cc"
+# kirsch, the website, serves the sign-in pages.
+FEMME_WEB_URL = "https://fm.elisiei.cc"
 # Requests a minute.
 FEMME_ANON_RATE = "1200"
 FEMME_KEY_RATE = "1200"
@@ -97,18 +97,31 @@ slug = "ahorn"
 repo = "https://github.com/fmtracker/ahorn.git"
 ref = "main"
 build = "dockerfile"
-port = 5883
+# The bot listens for nothing. podkit gives every app a public address, so port names one where nothing listens.
+port = 1
 memory_mb = 256
-domains = ["login.femme.elisiei.cc"]
 
 [projects.tracker.environments.production.apps.ahorn.env]
 DISCORD_TOKEN = "${secret:production/ahorn/DISCORD_TOKEN}"
 FEMME_API_URL = "http://femme:5882"
 AHORN_DATABASE_URL = "${{db.ahorn.url}}"
-AHORN_WEB_LISTEN = ":5883"
-AHORN_WEB_TRUST_PROXY = "1"
 # Public. register-ahorn.sh makes it and fills it in.
 FEMME_CLIENT_ID = "${secret:production/ahorn/FEMME_CLIENT_ID}"
+
+[projects.tracker.environments.production.apps.kirsch]
+server = "local"
+slug = "kirsch"
+repo = "https://github.com/fmtracker/kirsch.git"
+ref = "main"
+build = "dockerfile"
+port = 3000
+memory_mb = 512
+domains = ["fm.elisiei.cc"]
+
+[projects.tracker.environments.production.apps.kirsch.env]
+FEMME_API_URL = "http://femme:5882"
+PUBLIC_API_URL = "https://api.femme.elisiei.cc"
+ORIGIN = "https://fm.elisiei.cc"
 
 [[projects.tracker.networks]]
 name = "fmtracker"
@@ -141,3 +154,8 @@ aliases = ["mbcache"]
 environment = "production"
 kind = "application"
 name = "ahorn"
+
+[[projects.tracker.networks.members]]
+environment = "production"
+kind = "application"
+name = "kirsch"
