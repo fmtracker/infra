@@ -64,6 +64,8 @@ predeploy_command = "/femme migrate"
 domains = ["api.femme.elisiei.cc"]
 
 [projects.tracker.environments.production.apps.femme.env]
+# Go collects garbage harder near this, and would otherwise grow past memory_mb.
+GOMEMLIMIT = "400MiB"
 FEMME_DATABASE_URL = "${{db.femme.url}}"
 FEMME_LIEBE_URL = "http://liebe:8080"
 FEMME_PUBLIC_URL = "https://api.femme.elisiei.cc"
@@ -93,6 +95,7 @@ memory_mb = 512
 predeploy_command = "/femme migrate"
 
 [projects.tracker.environments.production.apps.femme-worker.env]
+GOMEMLIMIT = "400MiB"
 FEMME_COMMAND = "worker"
 FEMME_DATABASE_URL = "${{db.femme.url}}"
 # Not FEMME_MB_MIRROR_URL: with a mirror, the worker calls MusicBrainz itself after every 503.
