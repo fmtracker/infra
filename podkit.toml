@@ -33,6 +33,8 @@ ref = "main"
 build = "dockerfile"
 port = 1
 memory_mb = 256
+# What Spotify answered and how often it was asked. Losing it can bring another lockout of a day.
+volumes = ["/data"]
 
 # Has no login. podkit gives every app a public address, so port names one where nothing listens.
 # The worker reaches mbcache on 5883 through the network.
