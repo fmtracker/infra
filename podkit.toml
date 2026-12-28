@@ -24,18 +24,6 @@ engine = "postgres"
 version = "17"
 memory_mb = 512
 
-# Only femme needs it, on 8080 through the network. port closes the public address, as for mbcache.
-[projects.tracker.environments.production.apps.liebe]
-server = "local"
-slug = "liebe"
-repo = "https://github.com/fmtracker/liebe.git"
-ref = "main"
-build = "dockerfile"
-port = 1
-memory_mb = 256
-# What Spotify answered and how often it was asked. Losing it can bring another lockout of a day.
-volumes = ["/data"]
-
 # Has no login. podkit gives every app a public address, so port names one where nothing listens.
 # The worker reaches mbcache on 5883 through the network.
 [projects.tracker.environments.production.apps.mbcache]
@@ -60,6 +48,8 @@ ref = "main"
 build = "dockerfile"
 port = 5882
 memory_mb = 512
+# What Spotify answered and how often it was searched. Losing it can bring a lockout of a day.
+volumes = ["/data"]
 predeploy_command = "/femme migrate"
 domains = ["api.femme.elisiei.cc"]
 
@@ -67,7 +57,9 @@ domains = ["api.femme.elisiei.cc"]
 # Go collects garbage harder near this, and would otherwise grow past memory_mb.
 GOMEMLIMIT = "400MiB"
 FEMME_DATABASE_URL = "${{db.femme.url}}"
-FEMME_LIEBE_URL = "http://liebe:8080"
+# For searching covers that Deezer lacks. Without them, femme does not search Spotify.
+FEMME_SPOTIFY_CLIENT_ID = "${secret:production/femme/FEMME_SPOTIFY_CLIENT_ID}"
+FEMME_SPOTIFY_CLIENT_SECRET = "${secret:production/femme/FEMME_SPOTIFY_CLIENT_SECRET}"
 FEMME_PUBLIC_URL = "https://api.femme.elisiei.cc"
 FEMME_TRUST_PROXY = "1"
 # kirsch, the website, serves the sign-in pages.
@@ -143,12 +135,6 @@ ORIGIN = "https://fm.elisiei.cc"
 [[projects.tracker.networks]]
 name = "fmtracker"
 server = "local"
-
-[[projects.tracker.networks.members]]
-environment = "production"
-kind = "application"
-name = "liebe"
-aliases = ["liebe"]
 
 [[projects.tracker.networks.members]]
 environment = "production"

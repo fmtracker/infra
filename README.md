@@ -4,7 +4,7 @@ What runs fmtracker in production, as code for [podkit](https://github.com/podoe
 
 | File | What it is |
 |---|---|
-| `podkit.toml` | The apps (femme, its worker, kirsch the website, mbcache, ahorn, liebe), their databases, domains and network |
+| `podkit.toml` | The apps (femme, its worker, kirsch the website, mbcache, ahorn), their databases, domains and network |
 | `elisiei.cc.zone` | The DNS records of the two public addresses, the API and the website |
 | `register-ahorn.sh` | Registers ahorn with femme and stores its client id in podkit |
 
