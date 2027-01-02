@@ -1,0 +1,5 @@
+$ORIGIN fmtracker.net.
+$TTL 300
+@	IN	A	62.169.19.120
+www	IN	A	62.169.19.120
+api	IN	A	62.169.19.120

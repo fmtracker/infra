@@ -51,7 +51,7 @@ memory_mb = 512
 # What Spotify answered and how often it was searched. Losing it can bring a lockout of a day.
 volumes = ["/data"]
 predeploy_command = "/femme migrate"
-domains = ["api.femme.elisiei.cc"]
+domains = ["api.femme.elisiei.cc", "api.fmtracker.net"]
 
 [projects.tracker.environments.production.apps.femme.env]
 # Go collects garbage harder near this, and would otherwise grow past memory_mb.
@@ -60,10 +60,10 @@ FEMME_DATABASE_URL = "${{db.femme.url}}"
 # For searching covers that Deezer lacks. Without them, femme does not search Spotify.
 FEMME_SPOTIFY_CLIENT_ID = "${secret:production/femme/FEMME_SPOTIFY_CLIENT_ID}"
 FEMME_SPOTIFY_CLIENT_SECRET = "${secret:production/femme/FEMME_SPOTIFY_CLIENT_SECRET}"
-FEMME_PUBLIC_URL = "https://api.femme.elisiei.cc"
+FEMME_PUBLIC_URL = "https://api.fmtracker.net"
 FEMME_TRUST_PROXY = "1"
 # kirsch, the website, serves the sign-in pages.
-FEMME_WEB_URL = "https://fm.elisiei.cc"
+FEMME_WEB_URL = "https://fmtracker.net"
 # Requests a minute.
 FEMME_ANON_RATE = "1200"
 FEMME_KEY_RATE = "1200"
@@ -116,6 +116,8 @@ FEMME_API_URL = "http://femme:5882"
 AHORN_DATABASE_URL = "${{db.ahorn.url}}"
 # Public. register-ahorn.sh makes it and fills it in.
 FEMME_CLIENT_ID = "${secret:production/ahorn/FEMME_CLIENT_ID}"
+# The website that names link to and pictures come from.
+FMTRACKER_WEB_URL = "https://fmtracker.net"
 
 [projects.tracker.environments.production.apps.kirsch]
 server = "local"
@@ -125,12 +127,12 @@ ref = "main"
 build = "dockerfile"
 port = 3000
 memory_mb = 512
-domains = ["fm.elisiei.cc"]
+domains = ["fm.elisiei.cc", "fmtracker.net", "www.fmtracker.net"]
 
 [projects.tracker.environments.production.apps.kirsch.env]
 FEMME_API_URL = "http://femme:5882"
-PUBLIC_API_URL = "https://api.femme.elisiei.cc"
-ORIGIN = "https://fm.elisiei.cc"
+PUBLIC_API_URL = "https://api.fmtracker.net"
+ORIGIN = "https://fmtracker.net"
 
 [[projects.tracker.networks]]
 name = "fmtracker"

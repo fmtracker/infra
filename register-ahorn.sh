@@ -2,7 +2,7 @@
 # Signs in to femme (or makes the account) and registers ahorn as an app, then writes its
 # public client id into podkit. Usage: register-ahorn.sh [login|register]
 set -euo pipefail
-api=https://api.femme.elisiei.cc
+api=https://api.fmtracker.net
 read -rp 'femme username: ' user
 read -rsp 'femme password (8 or more characters): ' pass; echo
 
